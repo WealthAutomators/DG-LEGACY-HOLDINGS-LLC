@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Serif, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/navbar/site-header";
 import { Footer } from "@/components/footer/footer";
@@ -11,12 +11,35 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${company.name} — ${company.tagline}`,
     template: `%s | ${company.name}`,
   },
   description: company.description,
+  openGraph: {
+    title: `${company.name} — ${company.tagline}`,
+    description: company.description,
+    type: "website",
+    locale: "en_US",
+    siteName: company.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${company.name} — ${company.tagline}`,
+    description: company.description,
+  },
 };
 
 export default function RootLayout({
@@ -24,9 +47,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: company.name,
+    email: company.email,
+    description: company.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.address.street,
+      addressLocality: company.address.city,
+      addressRegion: company.address.state,
+      postalCode: company.address.zip,
+      addressCountry: "US",
+    },
+  };
+
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white">
+    <html
+      lang="en"
+      className={`${inter.variable} ${manrope.variable} ${instrument.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-background">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Providers>
           <SiteHeader />
           <main className="flex-1">{children}</main>

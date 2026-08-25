@@ -2,10 +2,9 @@ import { NavLink } from "@/types";
 import { categories } from "./categories";
 
 export const navigationLinks: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
   {
-    label: "Categories",
+    label: "Collections",
     href: "/categories",
     children: categories.map((c) => ({
       label: c.name,
@@ -14,24 +13,47 @@ export const navigationLinks: NavLink[] = [
   },
   { label: "New Arrivals", href: "/new-arrivals" },
   { label: "Best Sellers", href: "/best-sellers" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Deals", href: "/shop?sale=true" },
+];
+
+/** Thin architectural category index */
+export const secondaryNavLinks: NavLink[] = [
+  { label: "HOME", href: "/" },
+  { label: "TECH", href: "/categories/electronics" },
+  { label: "KITCHEN", href: "/categories/home-kitchen" },
+  { label: "LIFESTYLE", href: "/shop" },
+  { label: "WORKSPACE", href: "/categories/office-supplies" },
+  { label: "FAMILY", href: "/categories/baby-products" },
+  { label: "TRAVEL", href: "/categories/travel" },
+  { label: "OUTDOOR", href: "/categories/outdoor" },
+  { label: "WELLNESS", href: "/categories/health-wellness" },
+  { label: "PETS", href: "/categories/pet-supplies" },
 ];
 
 export const footerLinks = {
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Careers", href: "/contact" },
-    { label: "FAQs", href: "/faq" },
+  shop: [
+    { label: "Shop All", href: "/shop" },
+    { label: "New Arrivals", href: "/new-arrivals" },
+    { label: "Best Sellers", href: "/best-sellers" },
+    { label: "Deals", href: "/shop?sale=true" },
   ],
+  categories: categories.slice(0, 8).map((c) => ({
+    label: c.name,
+    href: `/categories/${c.slug}`,
+  })),
   customerCare: [
     { label: "Track Order", href: "/track-order" },
     { label: "Returns", href: "/returns" },
     { label: "Shipping Policy", href: "/shipping" },
+    { label: "FAQs", href: "/faq" },
     { label: "Support", href: "/contact" },
   ],
-  legal: [
+  company: [
+    { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Careers", href: "/contact" },
+  ],
+  policies: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Refund Policy", href: "/refund" },

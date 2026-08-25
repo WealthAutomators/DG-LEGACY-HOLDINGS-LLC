@@ -46,9 +46,9 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        whileHover={{ y: -4 }}
+        whileHover={{ y: -2 }}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-border bg-muted transition-shadow duration-300 group-hover:shadow-[0_8px_24px_-12px_rgba(36,34,31,0.25)]">
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.images[0]}
@@ -91,7 +91,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-sm border border-border shadow-none transition-transform hover:scale-105"
               onClick={() => toggleWishlist(product.id)}
               aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
             >
@@ -100,7 +100,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-sm border border-border shadow-none transition-transform hover:scale-105"
               onClick={() => setQuickViewOpen(true)}
               aria-label="Quick view"
             >

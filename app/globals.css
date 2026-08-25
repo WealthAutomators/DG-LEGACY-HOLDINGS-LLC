@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --background: #eeeae2;
+  --foreground: #272522;
+  --primary: #24221f;
+  --primary-foreground: #faf9f6;
+  --secondary: #6e665b;
+  --secondary-foreground: #ffffff;
+  --accent: #c56b45;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
+  --highlight: #d6b77a;
+  --highlight-foreground: #24221f;
+  --muted: #faf9f6;
+  --muted-foreground: #77736c;
+  --border: #d6d1c8;
+  --ring: #c56b45;
   --card: #ffffff;
-  --radius: 12px;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -21,23 +24,42 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
   --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-display: var(--font-instrument);
+  --font-heading: var(--font-manrope);
+  --radius-lg: 2px;
+  --radius-xl: 4px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
+
+h3,
+h4,
+.font-heading,
+nav,
+.nav-heading {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
 @keyframes accordion-down {
@@ -68,4 +90,17 @@ html {
 
 body {
   overflow-x: hidden;
+}
+
+.architectural-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.architectural-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.architectural-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
 }

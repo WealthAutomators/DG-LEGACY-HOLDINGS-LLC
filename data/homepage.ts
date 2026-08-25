@@ -4,114 +4,156 @@ import {
   PromoBanner,
 } from "@/types";
 
+export const announcementBar = "CURATED GOODS FOR MODERN LIVING";
+
 export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "BUILT FOR\nEVERYDAY.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "Thoughtful products, useful upgrades and everyday discoveries for the way you live now.",
+    ctaText: "EXPLORE THE COLLECTION",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "SHOP NEW ARRIVALS",
+    secondaryCtaLink: "/new-arrivals",
   },
 ];
+
+export const brandStatement = {
+  heading: "EVERYDAY,\nCONSIDERED.",
+  text: "A curated marketplace of useful products, thoughtful upgrades and unexpected finds designed to fit naturally into everyday life.",
+};
+
+export const featuredRooms = [
+  {
+    id: "home",
+    title: "THE HOME",
+    description: "Calm interiors and useful objects for daily rituals.",
+    image: "/banners/featured.jpg",
+    href: "/categories/home-kitchen",
+  },
+  {
+    id: "workspace",
+    title: "THE WORKSPACE",
+    description: "Quiet tools that keep focus without the noise.",
+    image: "/banners/about.jpg",
+    href: "/categories/office-supplies",
+  },
+  {
+    id: "weekend",
+    title: "THE WEEKEND",
+    description: "Light essentials for open air and slower days.",
+    image: "/banners/promo-1.jpg",
+    href: "/categories/outdoor",
+  },
+  {
+    id: "journey",
+    title: "THE JOURNEY",
+    description: "Compact companions for trips near and far.",
+    image: "/hero/hero-2.jpg",
+    href: "/categories/travel",
+  },
+] as const;
 
 export const features: Feature[] = [
   {
     id: "1",
-    icon: "truck",
-    title: "Fast Shipping",
-    description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
+    icon: "curated",
+    title: "Curated Selection",
+    description: "Products chosen for usefulness, design, and everyday fit.",
   },
   {
     id: "2",
-    icon: "shield",
-    title: "Secure Checkout",
-    description: "Your payment information is protected with industry-standard encryption.",
+    icon: "value",
+    title: "Everyday Value",
+    description: "Fair pricing on thoughtful upgrades you will actually use.",
   },
   {
     id: "3",
-    icon: "rotate",
-    title: "Easy Returns",
-    description: "Hassle-free 30-day returns on most items. We make it simple.",
+    icon: "reliable",
+    title: "Reliable Shopping",
+    description: "Clear policies, secure checkout, and responsive support.",
   },
   {
     id: "4",
-    icon: "headphones",
-    title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
-  },
-  {
-    id: "5",
-    icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    icon: "fresh",
+    title: "Fresh Finds",
+    description: "New arrivals selected regularly for modern living.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "air-fryer",
-  "dog-bed",
   "bath-towel-set",
-  "sunglasses-classic",
+  "framed-digital-display",
+  "stoneware-pour-over-set",
+  "compression-packing-cubes",
+  "linen-picnic-blanket",
+  "desert-clay-mask-kit",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
   "bath-towel-set",
-  "yoga-mat",
-  "kids-learning-tablet",
   "coffee-grinder",
   "dog-bed",
-  "electric-kettle",
+  "brass-task-lamp",
+  "structured-canvas-tote",
+  "stoneware-pour-over-set",
+  "walnut-chess-set",
+  "framed-digital-display",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "brass-task-lamp",
+  "stoneware-pour-over-set",
+  "linen-weighted-eye-mask",
+  "structured-canvas-tote",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "framed-digital-display",
+  "enameled-dutch-oven",
+  "teak-bath-bench",
+  "linen-desk-blotter",
+  "solar-garden-lantern",
+  "leather-passport-sleeve",
 ] as const;
+
+export const legacyEdit = {
+  featureSlug: "brass-task-lamp",
+  lifestyleImage: "/hero/hero-3.jpg",
+  supportingSlugs: ["stoneware-pour-over-set", "linen-weighted-eye-mask", "structured-canvas-tote"] as const,
+};
+
+export const limitedSelection = {
+  label: "LIMITED SELECTION",
+  productSlug: "framed-digital-display",
+  description:
+    "A quiet digital display for photos that belong on the shelf — not buried in a phone.",
+  image: "/banners/promo-1.jpg",
+};
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "SELECTED FOR NOW.",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
+    "A focused edit of products worth keeping around — available for a limited window.",
+  buttonText: "Add to Cart",
   buttonLink: "/shop?sale=true",
-  image: "/banners/featured.jpg",
+  image: "/banners/promo-1.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "WHY DG LEGACY?",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "DG LEGACY HOLDINGS LLC brings together useful products across electronics, home, travel, wellness and more — curated for modern everyday living.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Curated selection across 12+ categories",
+    "Everyday value without the noise",
+    "Reliable shipping and clear policies",
+    "Fresh finds selected for how you live now",
   ],
   buttonText: "Learn More About Us",
   buttonLink: "/about",
@@ -119,11 +161,10 @@ export const aboutSection = {
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "THE LEGACY EDIT",
+  description: "Products worth keeping around.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "home-kitchen",
 };
 
 export const bestSellerTabs = [
@@ -131,12 +172,12 @@ export const bestSellerTabs = [
   { label: "Electronics", slug: "electronics" },
   { label: "Home & Kitchen", slug: "home-kitchen" },
   { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Wellness", slug: "health-wellness" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
+  title: "KEEP DISCOVERING.",
+  description: "Fresh arrivals, useful finds and occasional offers, delivered without the noise.",
   placeholder: "Enter your email address",
   buttonText: "Subscribe",
 };

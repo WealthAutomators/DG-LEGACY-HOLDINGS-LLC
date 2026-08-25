@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { newsletter } from "@/data/homepage";
 import { Container } from "@/components/ui/container";
 import { Input } from "@/components/ui/input";
@@ -19,34 +20,45 @@ export function Newsletter() {
   };
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="bg-secondary py-16 text-primary-foreground md:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-xl px-6 py-12 text-center md:px-16 md:py-16">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-purple-900" />
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-accent/10" />
-          <div className="relative">
-            <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{newsletter.title}</h2>
-            <p className="mx-auto mt-3 max-w-lg text-white/80">{newsletter.description}</p>
-            {submitted ? (
-              <p className="mt-8 text-sm font-medium text-accent">Thank you for subscribing!</p>
-            ) : (
-              <form onSubmit={handleSubmit} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-                <Input
-                  type="email"
-                  placeholder={newsletter.placeholder}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="flex-1 border-white/20 bg-white/10 text-white placeholder:text-white/50 backdrop-blur-sm"
-                />
-                <Button type="submit" size="lg" variant="accent" className="shrink-0">
-                  {newsletter.buttonText}
-                </Button>
-              </form>
-            )}
-          </div>
-        </div>
+        <motion.div
+          className="mx-auto max-w-2xl text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+        >
+          <h2 className="font-display text-3xl tracking-tight md:text-5xl">
+            {newsletter.title}
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/75 md:text-base">
+            {newsletter.description}
+          </p>
+
+          {submitted ? (
+            <p className="mt-10 font-heading text-sm tracking-wide text-highlight">
+              Thank you for subscribing.
+            </p>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row"
+            >
+              <Input
+                type="email"
+                placeholder={newsletter.placeholder}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="h-12 flex-1 rounded-sm border-primary-foreground/20 bg-primary/20 text-primary-foreground placeholder:text-primary-foreground/45 focus-visible:ring-accent"
+              />
+              <Button type="submit" size="lg" variant="accent" className="shrink-0 rounded-sm">
+                {newsletter.buttonText}
+              </Button>
+            </form>
+          )}
+        </motion.div>
       </Container>
     </section>
   );

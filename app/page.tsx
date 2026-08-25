@@ -1,28 +1,28 @@
 import { HeroBanner } from "@/components/homepage/hero-banner";
-import { CategoryCarousel } from "@/components/homepage/category-carousel";
-import { DealsOfTheDay } from "@/components/homepage/deals-of-the-day";
-import { FeaturesRow } from "@/components/homepage/features-row";
-import { FeaturedCollection } from "@/components/homepage/featured-collection";
-import { PromotionalBanner } from "@/components/homepage/promotional-banner";
-import { BestSellers } from "@/components/homepage/best-sellers";
-import { AboutSection } from "@/components/homepage/about-section";
+import { BrandStatement } from "@/components/homepage/brand-statement";
+import { FeaturedRooms } from "@/components/homepage/featured-rooms";
+import { ExploreCategories } from "@/components/homepage/explore-categories";
 import { NewArrivals } from "@/components/homepage/new-arrivals";
+import { LegacyEdit } from "@/components/homepage/legacy-edit";
+import { BestSellers } from "@/components/homepage/best-sellers";
+import { LimitedSelection } from "@/components/homepage/limited-selection";
 import { CustomerReviews } from "@/components/homepage/customer-reviews";
+import { WhyDgLegacy } from "@/components/homepage/why-dg-legacy";
 import { Newsletter } from "@/components/homepage/newsletter";
 
 export default function HomePage() {
   return (
     <>
       <HeroBanner />
-      <CategoryCarousel />
-      <DealsOfTheDay />
-      <FeaturesRow />
-      <FeaturedCollection />
-      <PromotionalBanner />
-      <BestSellers />
-      <AboutSection />
+      <BrandStatement />
+      <FeaturedRooms />
+      <ExploreCategories />
       <NewArrivals />
+      <LegacyEdit />
+      <BestSellers />
+      <LimitedSelection />
       <CustomerReviews />
+      <WhyDgLegacy />
       <Newsletter />
     </>
   );

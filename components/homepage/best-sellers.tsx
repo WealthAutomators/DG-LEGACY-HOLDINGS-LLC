@@ -1,48 +1,54 @@
 "use client";
 
-import { useState } from "react";
-import { bestSellerTabs, homepageBestsellerSlugs } from "@/data/homepage";
-import { getBestsellerProducts, getProductsBySlugs } from "@/data/products";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { homepageBestsellerSlugs } from "@/data/homepage";
+import { getProductsBySlugs } from "@/data/products";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { ProductCard } from "@/components/product/product-card";
-import { cn } from "@/lib/utils";
 
 export function BestSellers() {
-  const [activeTab, setActiveTab] = useState("all");
-  const curatedBestsellers = getProductsBySlugs(homepageBestsellerSlugs);
-  const bestsellers = getBestsellerProducts();
-
-  const filtered =
-    activeTab === "all"
-      ? curatedBestsellers
-      : bestsellers.filter((p) => p.categorySlug === activeTab).slice(0, 4);
+  const products = getProductsBySlugs(homepageBestsellerSlugs);
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="border-y border-border bg-muted/20 py-16 md:py-24">
       <Container>
-        <SectionHeading title="Best Sellers" viewMoreLink="/best-sellers" />
+        <motion.div
+          className="mb-10 flex flex-col gap-3 sm:mb-14 sm:flex-row sm:items-end sm:justify-between"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+        >
+          <div>
+            <p className="font-heading text-[11px] font-medium uppercase tracking-[0.28em] text-secondary">
+              Favorites
+            </p>
+            <h2 className="mt-2 font-display text-3xl tracking-tight text-primary md:text-5xl">
+              MOST WANTED
+            </h2>
+          </div>
+          <Link
+            href="/best-sellers"
+            className="font-heading text-xs font-medium uppercase tracking-[0.2em] text-secondary transition-colors hover:text-accent"
+          >
+            Shop bestsellers →
+          </Link>
+        </motion.div>
 
-        <div className="mb-8 flex flex-wrap gap-2">
-          {bestSellerTabs.map((tab) => (
-            <button
-              key={tab.slug}
-              onClick={() => setActiveTab(tab.slug)}
-              className={cn(
-                "rounded-full px-5 py-2 text-sm font-medium transition-colors",
-                activeTab === tab.slug
-                  ? "bg-primary text-white"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
-              )}
+        {/* Masonry via CSS columns — not a uniform 4-col grid */}
+        <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 lg:gap-7">
+          {products.map((product, index) => (
+            <motion.div
+              key={product.id}
+              className="mb-5 break-inside-avoid lg:mb-7"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
             >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+              <ProductCard product={product} />
+            </motion.div>
           ))}
         </div>
       </Container>
