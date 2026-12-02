@@ -31,7 +31,7 @@ export default function AboutPage() {
               electronics, home, travel, wellness and more.
             </p>
             <p className="mt-4">
-              Based in {company.address.city}, {company.address.state}, we select products for
+              We select products for
               usefulness, design and everyday fit. Every item in our catalog is chosen with care,
               and our team is dedicated to a calm, reliable shopping experience from browsing to
               checkout.

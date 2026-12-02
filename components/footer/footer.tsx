@@ -29,11 +29,6 @@ export function Footer() {
               >
                 {company.email}
               </a>
-              <p>
-                {company.address.street}
-                <br />
-                {company.address.city}, {company.address.state} {company.address.zip}
-              </p>
             </div>
           </div>
 
