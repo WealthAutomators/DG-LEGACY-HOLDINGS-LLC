@@ -22,7 +22,7 @@ export const testimonials: Testimonial[] = [
     name: "Priya S.",
     rating: 5,
     text: "Five stars for the Teak Bath Bench. Great build quality, and features like the floor-protecting feet work exactly as promised.",
-    location: "Glendale, AZ",
+    location: "Austin, TX",
     productPurchased: "Teak Bath Bench",
   },
   {
